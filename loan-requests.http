@@ -1,0 +1,36 @@
+### Apply - Accept example
+POST https://localhost:5001/api/loan/apply
+Content-Type: application/json
+
+{
+  "ApplicantName": "Alice",
+  "SSN": "111-22-3333",
+  "Amount": 10000,
+  "AnnualIncome": 50000
+}
+
+### Apply - Reject example
+POST https://localhost:5001/api/loan/apply
+Content-Type: application/json
+
+{
+  "ApplicantName": "Bob",
+  "SSN": "444-55-6666",
+  "Amount": 90000,
+  "AnnualIncome": 30000
+}
+
+### Apply - Jane Doe example
+POST https://localhost:5001/api/loan/apply
+Content-Type: application/json
+
+{
+  "ApplicantName": "Jane Doe",
+  "SSN": "123-45-6789",
+  "Amount": 40000,
+  "AnnualIncome": 90000
+}
+
+### Get by ID
+GET https://localhost:5001/api/loan/f43f0337-76e7-4562-bfd5-79e0ae163cf5
+
