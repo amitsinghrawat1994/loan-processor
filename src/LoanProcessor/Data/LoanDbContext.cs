@@ -11,7 +11,7 @@ namespace LoanProcessor.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<LoanApplication>().HasKey(l => l.Id);
-            modelBuilder.Entity<LoanApplication>().HasIndex(l => l.SSN);
+            modelBuilder.Entity<LoanApplication>().HasIndex(l => l.SSN).IsUnique();
         }
     }
 }

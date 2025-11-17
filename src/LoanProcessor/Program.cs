@@ -56,14 +56,51 @@ app.MapPost("/api/loan/apply", async (LoanDto dto, LoanDbContext db, LoanProcess
     db.LoanApplications.Add(entity);
     await db.SaveChangesAsync();
 
-    var result = await processor.ProcessAsync(entity.Id);
-    return Results.Created($"/api/loan/{entity.Id}", result);
+    var processed = await processor.ProcessAsync(entity.Id);
+    // Return a sanitized DTO so we don't leak SSN or CreditScore to API consumers by default
+    var response = new LoanResultDto(
+        processed.Id,
+        processed.ApplicantName,
+        processed.SSN is null ? null : MaskSsn(processed.SSN),
+        processed.Amount,
+        processed.AnnualIncome,
+        processed.Status,
+        processed.DecisionReason,
+        processed.CreatedAt,
+        processed.UpdatedAt
+    );
+    return Results.Created($"/api/loan/{entity.Id}", response);
 });
 
 app.MapGet("/api/loan/{id}", async (Guid id, LoanDbContext db) =>
 {
     var loan = await db.LoanApplications.FindAsync(id);
-    return loan is null ? Results.NotFound() : Results.Ok(loan);
+    if (loan is null) return Results.NotFound();
+    var response = new LoanResultDto(
+        loan.Id,
+        loan.ApplicantName,
+        loan.SSN is null ? null : MaskSsn(loan.SSN),
+        loan.Amount,
+        loan.AnnualIncome,
+        loan.Status,
+        loan.DecisionReason,
+        loan.CreatedAt,
+        loan.UpdatedAt
+    );
+    return Results.Ok(response);
 });
 
 app.Run();
+
+string MaskSsn(string ssn)
+{
+    if (string.IsNullOrEmpty(ssn)) return ssn;
+    // Try to preserve last 4 digits if formatted as NNN-NN-NNNN; otherwise mask all but last 4
+    var digits = new string(ssn.Where(char.IsDigit).ToArray());
+    if (digits.Length >= 4)
+    {
+        var suffix = digits.Substring(digits.Length - 4);
+        return "***-**-" + suffix;
+    }
+    return "****";
+}

@@ -4,8 +4,9 @@ using LoanProcessor.Services;
 
 namespace LoanProcessor.Handlers
 {
-    public class CreditScoreHandler : BaseLoanHandler
+    public class CreditScoreHandler : BaseLoanHandler, IOrderedLoanHandler
     {
+        public int Order => 4;
         private readonly ICreditScoreService _creditScoreService;
 
         public CreditScoreHandler(LoanDbContext dbContext, ICreditScoreService creditScoreService, ILogger<CreditScoreHandler> logger) : base(dbContext, logger)

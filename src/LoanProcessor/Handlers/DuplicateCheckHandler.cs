@@ -4,8 +4,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LoanProcessor.Handlers
 {
-    public class DuplicateCheckHandler : BaseLoanHandler
+    public class DuplicateCheckHandler : BaseLoanHandler, IOrderedLoanHandler
     {
+        public int Order => 1;
         public DuplicateCheckHandler(LoanDbContext dbContext, ILogger<DuplicateCheckHandler> logger) : base(dbContext, logger) { }
 
         protected override async Task<HandlerResult> HandleCoreAsync(LoanApplication application, CancellationToken ct = default)

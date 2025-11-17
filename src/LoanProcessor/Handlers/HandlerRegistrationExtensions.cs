@@ -25,6 +25,10 @@ namespace LoanProcessor.Handlers
                 services.AddScoped(typeof(ILoanHandler), t);
             }
 
+            // Historically, we were relying on registration order. With IOrderedLoanHandler available handlers can also
+            // apply explicit Order; when ServiceProvider resolves IEnumerable<ILoanHandler> it preserves registration order
+            // but LoanProcessingService should use IOrderedLoanHandler to sort handlers if present. Registration order is still respected for types without Order.
+
             return services;
         }
     }

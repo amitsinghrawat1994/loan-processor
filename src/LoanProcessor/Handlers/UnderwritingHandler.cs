@@ -3,8 +3,9 @@ using LoanProcessor.Entities;
 
 namespace LoanProcessor.Handlers
 {
-    public class UnderwritingHandler : BaseLoanHandler
+    public class UnderwritingHandler : BaseLoanHandler, IOrderedLoanHandler
     {
+        public int Order => 5;
         public UnderwritingHandler(LoanDbContext dbContext, ILogger<UnderwritingHandler> logger) : base(dbContext, logger) { }
 
         protected override Task<HandlerResult> HandleCoreAsync(LoanApplication application, CancellationToken ct = default)

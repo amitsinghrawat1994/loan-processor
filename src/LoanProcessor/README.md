@@ -66,11 +66,11 @@ Note: For convenience during development and for this sample, the app will creat
 
 ## Handler Order & Logging
 
-- Handlers implement `ILoanHandler` and can optionally implement `IOrderedLoanHandler` to specify an explicit `Order` value.
+- Handlers implement `ILoanHandler` and can optionally implement `IOrderedLoanHandler` to specify an explicit `Order` value. `LoanProcessingService` will sort handlers by this `Order` value, falling back to the DI registration order for handlers without `Order`.
 - The `LoanProcessingService` sorts the resolved handlers by their `Order` (and falls back to DI registration order for ties) before executing the pipeline.
 - Each handler logs start/end and status changes using the ASP.NET Core logging framework. You will see a log of the resolved handlers at startup and logs for each handler when they are invoked.
 
-To change a handler order, implement `IOrderedLoanHandler` and set the `Order` property in your handler class to the desired priority (lower runs earlier). For example:
+To change a handler order, implement `IOrderedLoanHandler` and set the `Order` property in your handler class to the desired priority (lower runs earlier). The `LoanProcessingService` sorts handlers by `Order` and then by registration order where necessary. For example:
 
 ```csharp
 public class ValidationHandler : ILoanHandler, IOrderedLoanHandler

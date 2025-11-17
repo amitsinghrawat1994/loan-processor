@@ -3,8 +3,9 @@ using LoanProcessor.Entities;
 
 namespace LoanProcessor.Handlers
 {
-    public class FraudCheckHandler : BaseLoanHandler
+    public class FraudCheckHandler : BaseLoanHandler, IOrderedLoanHandler
     {
+        public int Order => 3;
         public FraudCheckHandler(LoanDbContext dbContext, ILogger<FraudCheckHandler> logger) : base(dbContext, logger) { }
 
         protected override Task<HandlerResult> HandleCoreAsync(LoanApplication application, CancellationToken ct = default)
