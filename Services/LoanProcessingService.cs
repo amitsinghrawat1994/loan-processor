@@ -12,11 +12,7 @@ namespace LoanProcessor.Services
 
         public LoanProcessingService(IEnumerable<ILoanHandler> handlers, LoanDbContext dbContext, ILogger<LoanProcessingService> logger)
         {
-            // Determine and fix execution order by using IOrderedLoanHandler.Order if available,
-            // otherwise fall back to the DI registration order.
-            var indexed = handlers.Select((h, i) => new { Handler = h, Index = i, Order = (h as IOrderedLoanHandler)?.Order ?? 0 })
-                .OrderBy(x => x.Order).ThenBy(x => x.Index).Select(x => x.Handler).ToList();
-            _handlers = indexed;
+            _handlers = handlers.ToList();
             _logger = logger;
             _dbContext = dbContext;
         }

@@ -27,15 +27,5 @@ namespace LoanProcessor.Handlers
 
             return services;
         }
-
-        /// <summary>
-        /// Alternate overload that accepts handler types generically.
-        /// Example: services.AddOrderedLoanHandlers(typeof(ValidationHandler), typeof(DuplicateCheckHandler))
-        /// </summary>
-        public static IServiceCollection AddOrderedLoanHandlers<T1>(this IServiceCollection services)
-            where T1 : class, ILoanHandler
-        {
-            return services.AddScoped<ILoanHandler, T1>();
-        }
     }
 }
