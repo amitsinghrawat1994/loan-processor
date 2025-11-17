@@ -134,7 +134,8 @@ namespace LoanProcessor.Tests
             var result = await service.ProcessAsync(application.Id);
 
             // Assert
-            Assert.Equal(LoanStatus.Approved, result.Status);
+            Assert.NotNull(result);
+            Assert.Equal(LoanStatus.Approved, result!.Status);
             Assert.Equal("Approved", result.DecisionReason);
             Assert.NotNull(result.UpdatedAt);
         }
